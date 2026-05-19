@@ -1,24 +1,28 @@
 from flask import Flask, jsonify
+from flask_cors import CORS
 
 app = Flask(__name__)
+CORS(app)
+
 
 employees = [
-        {
-            "id": 1,
-            "name": "Brad Pitt",
-            "role": "Backend Developer"
-        },
-        {
-            "id": 2,
-            "name": "Sarah Smith",
-            "role": "UI Designer"
-        },
-        {
-            "id": 3,
-            "name": "John Smith",
-            "role": "DevOps Engineer"
-        }
-    ]
+    {
+        "id": 1,
+        "name": "Brad Pitt",
+        "role": "Backend Developer"
+    },
+    {
+        "id": 2,
+        "name": "Sarah Smith",
+        "role": "UI Designer"
+    },
+    {
+        "id": 3,
+        "name": "John Smith",
+        "role": "DevOps Engineer"
+    }
+]
+
 
 @app.route("/")
 def home():
@@ -26,9 +30,11 @@ def home():
         "message": "Employee Portal API is running"
     })
 
+
 @app.route("/employees")
 def get_employees():
     return jsonify(employees)
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
