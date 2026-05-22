@@ -1,16 +1,24 @@
 # Containerized Employee Portal
 
-This project is part of my DevOps internship learning path.
+This project is part of my DevOps internship preparation.
 
-The goal is to build a containerized web application using RHEL 10, Docker, CI/CD, and monitoring tools.
+The goal of this project is to understand how a real-world application is built, containerized, and managed using Docker on RHEL 10.
 
-## Project Goals
+The application contains:
 
-- Learn Docker fundamentals
-- Build a multi-container application
-- Create a CI pipeline
-- Understand container networking
-- Practice Linux administration
+- Frontend service
+- Backend API service
+- Nginx reverse proxy
+- Docker Compose setup
+- CI pipeline using GitHub Actions
+
+## Project Architecture
+
+User Request
+    ↓
+Nginx Reverse Proxy
+    ├── Frontend
+    └── Backend API
 
 ## Tech Stack
 
@@ -18,20 +26,63 @@ The goal is to build a containerized web application using RHEL 10, Docker, CI/C
 - Docker
 - Docker Compose
 - Python Flask
-- PostgreSQL
 - Nginx
+- Git
 - GitHub Actions
+
+## Features
+
+- Employee API
+- Frontend employee portal
+- Multi-container setup
+- Reverse proxy architecture
+- CI pipeline
 
 ## Project Structure
 
 ```text
 project-1/
-|-- backend
-|-- frontend
-|-- nginx
-|-- docs
+├── backend
+│   ├── app.py
+│   ├── Dockerfile
+│   └── requirements.txt
+├── frontend
+│   ├── index.html
+│   └── Dockerfile
+├── nginx
+│   └── default.conf
+├── docs
+├── docker-compose.yml
+└── README.md
 ```
 
-## Status
+## Run Project
 
-Project setup in progress.
+Start application:
+
+```bash
+docker compose up -d --build
+```
+
+Stop application:
+
+```bash
+docker compose down
+```
+
+Access application:
+
+```text
+http://localhost
+```
+
+## Learning Outcome
+
+This project helped me understand:
+
+- Docker containerization
+- Multi-container applications
+- Reverse proxy setup
+- CI pipeline basics
+- Git workflow
+- DevOps project structure
